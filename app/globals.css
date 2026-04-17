@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══ Import Fraunces as display accent ═══ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&display=swap');
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    letter-spacing: -0.011em;
+  }
+
+  /* Numeric tabular for financial/stat data */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d2d2d7;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #86868b;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-xl shadow-card;
+  }
+  .card-interactive {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:border-border-strong cursor-pointer;
+  }
+
+  /* Glass topbar — Apple-like blur */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* KPI label: tiny uppercase */
+  .kpi-label {
+    @apply text-2xs uppercase tracking-[0.08em] text-ink-subtle font-medium;
+  }
+  .kpi-value {
+    @apply text-[28px] leading-none font-semibold tracking-tightest text-ink tabular;
+  }
+  .kpi-sub {
+    @apply text-xs text-ink-muted tabular;
+  }
+
+  /* Section header */
+  .sec-title {
+    @apply text-[19px] font-semibold tracking-tighter2 text-ink;
+  }
+  .sec-sub {
+    @apply text-sm text-ink-muted mt-0.5;
+  }
+
+  /* Table — minimal Apple style */
+  .table-min {
+    @apply w-full text-sm;
+  }
+  .table-min thead th {
+    @apply text-2xs uppercase tracking-[0.06em] text-ink-subtle font-medium text-left pb-3 pt-1 border-b border-border;
+  }
+  .table-min tbody td {
+    @apply py-3 border-b border-border-soft text-ink tabular;
+  }
+  .table-min tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-min tbody tr:hover {
+    @apply bg-canvas;
+  }
+
+  /* Pill badge */
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-medium;
+  }
+  .pill-dot {
+    @apply w-1.5 h-1.5 rounded-full;
+  }
+
+  /* Tab button — underline pattern */
+  .tab-btn {
+    @apply relative px-4 py-3 text-sm font-medium text-ink-muted hover:text-ink
+           transition-colors duration-150 whitespace-nowrap cursor-pointer
+           focus:outline-none focus-visible:text-ink;
+  }
+  .tab-btn[aria-selected='true'] {
+    @apply text-ink;
+  }
+  .tab-btn[aria-selected='true']::after {
+    content: '';
+    @apply absolute left-3 right-3 bottom-0 h-[2px] bg-ink rounded-full;
+  }
+
+  /* Display font helpers */
+  .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.035em;
+  }
+}
+
+/* ═══ Recharts custom theming ═══ */
+.recharts-default-tooltip {
+  background: #fff !important;
+  border: 1px solid #e8e8ed !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+  padding: 10px 12px !important;
+}
+.recharts-tooltip-label {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  margin-bottom: 6px !important;
+}
+.recharts-tooltip-item {
+  font-size: 12px !important;
+  color: #424245 !important;
+  padding: 2px 0 !important;
+}
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+  fill: #86868b;
+}
+.recharts-cartesian-grid line {
+  stroke: #f2f2f4;
+}
+.recharts-legend-item-text {
+  color: #424245 !important;
+  font-size: 12px !important;
+}
